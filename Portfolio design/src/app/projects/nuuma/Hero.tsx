@@ -47,7 +47,7 @@ export function Hero() {
         <div className="relative">
           <div className="rounded-3xl overflow-hidden shadow-2xl">
             <img
-              src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080"
+              src="/imagens/nuuma/hero.jpg"
               alt="Pessoa meditando em paz"
               className="w-full h-[500px] object-cover"
             />

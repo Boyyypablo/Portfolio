@@ -158,7 +158,7 @@ function Hero() {
           }}
         >
           <img
-            src="https://images.unsplash.com/photo-1695169152266-d9ac86fab9c5?w=1800&h=1200&fit=crop&auto=format"
+            src="/imagens/cluster/hero.jpg"
             alt="Operação de mineração e exploração mineral"
             style={{ width: "100%", height: "100%", objectFit: "cover", filter: "brightness(0.62) saturate(0.85) contrast(1.05)" }}
           />
@@ -261,7 +261,7 @@ function Manifesto() {
       >
         <div style={{ position: "absolute", inset: 0, opacity: 0.28 + p * 0.2 }}>
           <img
-            src="https://images.unsplash.com/photo-1560872236-f1232b00263f?w=1600&h=900&fit=crop&auto=format"
+            src="/imagens/cluster/projeto.jpg"
             alt="Paisagem mineral"
             style={{ width: "100%", height: "100%", objectFit: "cover", filter: "brightness(0.55) saturate(0.7)" }}
           />
@@ -368,7 +368,7 @@ const METALS = [
     tagline: "O motor da transição energética",
     desc: "Do aço inoxidável às baterias de íons de lítio, o Níquel é o metal que alimenta a mobilidade elétrica e a infraestrutura sustentável do século XXI.",
     apps: ["Aço inoxidável", "Baterias de veículos elétricos", "Ligas de alta performance", "Geração de energia"],
-    img: "https://images.unsplash.com/photo-1764022276404-85682f38ae35?w=1600&h=900&fit=crop&auto=format",
+    img: "/imagens/cluster/niquel.jpg",
     imgFilter: "brightness(0.72) saturate(0.95) contrast(1.05)",
   },
   {
@@ -379,7 +379,7 @@ const METALS = [
     tagline: "O condutor que move o mundo moderno",
     desc: "Presente em toda infraestrutura elétrica do planeta, o Cobre é indispensável para energias renováveis, eletrônica de consumo e construção civil.",
     apps: ["Condutores elétricos", "Painéis solares", "Eletrônicos", "Latão e bronze"],
-    img: "https://images.unsplash.com/photo-1598125443624-9cca7bb8c633?w=1600&h=900&fit=crop&auto=format",
+    img: "/imagens/cluster/cobre.jpg",
     imgFilter: "brightness(0.7) saturate(1.05) contrast(1.05)",
   },
   {
@@ -390,7 +390,7 @@ const METALS = [
     tagline: "Metais raros que definem a alta tecnologia",
     desc: "Rutênio, Ródio, Paládio, Ósmio, Irídio e Platina — os seis elementos mais escassos e estratégicos do planeta, essenciais para catálise, eletrônica e joalheria.",
     apps: ["Catalisadores industriais", "Células de combustível", "Eletrônica de precisão", "Joias e luxo"],
-    img: "https://images.unsplash.com/photo-1683464276767-bfac74dbd6b8?w=1600&h=900&fit=crop&auto=format",
+    img: "/imagens/cluster/pge.jpg",
     imgFilter: "brightness(0.68) saturate(0.55) contrast(1.05)",
   },
 ];
@@ -582,7 +582,7 @@ function Territory() {
     <section id="territorio" style={{ position: "relative", minHeight: "100vh", overflow: "hidden", background: "#0c0e0d" }}>
       <div style={{ position: "absolute", inset: 0 }}>
         <img
-          src="https://images.unsplash.com/photo-1599954024677-f2d7554b1f26?w=1800&h=1200&fit=crop&auto=format"
+          src="/imagens/cluster/territorio.jpg"
           alt="Paisagem da região de Limoeiro, Pernambuco"
           style={{ width: "100%", height: "100%", objectFit: "cover", filter: "brightness(0.65) saturate(0.8) contrast(1.05)" }}
         />
