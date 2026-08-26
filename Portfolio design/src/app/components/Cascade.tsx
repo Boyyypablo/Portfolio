@@ -24,7 +24,10 @@ export function Cascade({ className = "", delay = 0, style, children, ...props }
       return;
     }
 
-    if (el.getBoundingClientRect().top < window.innerHeight * 0.92) {
+    // Revela cedo: cards altos + threshold alto deixavam o bloco “invisível”
+    // (opacity 0) e imagens lazy pareciam quebradas.
+    const top = el.getBoundingClientRect().top;
+    if (top < window.innerHeight + 120) {
       reveal();
       return;
     }
@@ -35,11 +38,21 @@ export function Cascade({ className = "", delay = 0, style, children, ...props }
         reveal();
         observer.disconnect();
       },
-      { threshold: 0.12, rootMargin: "0px 0px -8% 0px" },
+      { threshold: 0.01, rootMargin: "120px 0px 120px 0px" },
     );
 
     observer.observe(el);
-    return () => observer.disconnect();
+
+    // Rede de segurança: nunca deixa a seção oculta para sempre
+    const failsafe = window.setTimeout(() => {
+      reveal();
+      observer.disconnect();
+    }, 2500);
+
+    return () => {
+      window.clearTimeout(failsafe);
+      observer.disconnect();
+    };
   }, []);
 
   return (

@@ -18,11 +18,21 @@ html {
     opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
     transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
   transition-delay: var(--cascade-delay, 0ms);
+  /* Evita “buraco” vazio se o observer atrasar: conteúdo permanece no fluxo */
+  content-visibility: visible;
 }
 
 .cascade.is-in {
   opacity: 1;
   transform: translateY(0);
+}
+
+/* Fallback: se JS falhar, não esconde o portfólio para sempre */
+@media (scripting: none) {
+  .cascade {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

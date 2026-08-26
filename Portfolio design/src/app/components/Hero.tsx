@@ -95,6 +95,9 @@ export function Hero() {
                     width={479}
                     height={526}
                     className="h-full w-full object-cover object-top"
+                    loading="eager"
+                    decoding="async"
+                    fetchPriority="high"
                   />
                 </div>
               </div>

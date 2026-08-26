@@ -37,8 +37,9 @@ export function Projects() {
                         src={project.image}
                         alt={project.imageAlt}
                         className="h-full w-full object-cover"
-                        loading="lazy"
+                        loading="eager"
                         decoding="async"
+                        fetchPriority="high"
                       />
                     ) : (
                       <GlowingLogo size="cover" bg="light" />
@@ -55,6 +56,8 @@ export function Projects() {
                       src={clusterLogo}
                       alt={project.imageAlt}
                       className="max-h-[72%] max-w-[82%] object-contain"
+                      loading="eager"
+                      decoding="async"
                     />
                   </div>
                 ) : (
@@ -62,8 +65,9 @@ export function Projects() {
                     src={project.image}
                     alt={project.imageAlt}
                     className="h-full w-full object-cover"
-                    loading="lazy"
+                    loading="eager"
                     decoding="async"
+                    fetchPriority="high"
                   />
                 )}
               </div>
