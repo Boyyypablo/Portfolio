@@ -160,11 +160,11 @@ function Hero() {
           <img
             src="/imagens/cluster/hero.jpg"
             alt="Operação de mineração e exploração mineral"
-            style={{ width: "100%", height: "100%", objectFit: "cover", filter: "brightness(0.62) saturate(0.85) contrast(1.05)" }}
+            style={{ width: "100%", height: "100%", objectFit: "cover", filter: "brightness(0.88) saturate(0.95) contrast(1.02)" }}
           />
         </div>
-        <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, #0c0e0d 18%, rgba(12,14,13,0.28) 55%, transparent 100%)" }} />
-        <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to right, rgba(12,14,13,0.55) 35%, transparent 78%)" }} />
+        <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, #0c0e0d 12%, rgba(12,14,13,0.18) 52%, transparent 100%)" }} />
+        <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to right, rgba(12,14,13,0.38) 30%, transparent 72%)" }} />
 
         <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", justifyContent: "flex-end" }}>
           <div className="cluster-shell" style={{ paddingBottom: "100px" }}>
@@ -259,14 +259,14 @@ function Manifesto() {
         className="cluster-sticky-panel"
         style={{ position: "sticky", top: 0, height: "100vh", overflow: "hidden", display: "flex", alignItems: "center", justifyContent: "center" }}
       >
-        <div style={{ position: "absolute", inset: 0, opacity: 0.28 + p * 0.2 }}>
+        <div style={{ position: "absolute", inset: 0, opacity: 0.42 + p * 0.28 }}>
           <img
             src="/imagens/cluster/projeto.jpg"
             alt="Paisagem mineral"
-            style={{ width: "100%", height: "100%", objectFit: "cover", filter: "brightness(0.55) saturate(0.7)" }}
+            style={{ width: "100%", height: "100%", objectFit: "cover", filter: "brightness(0.8) saturate(0.85)" }}
           />
         </div>
-        <div style={{ position: "absolute", inset: 0, background: "rgba(12,14,13,0.55)" }} />
+        <div style={{ position: "absolute", inset: 0, background: "rgba(12,14,13,0.38)" }} />
 
         <div className="cluster-shell" style={{ position: "relative", maxWidth: "min(900px, var(--cluster-showcase))", paddingTop: 0, paddingBottom: 0, textAlign: "center" }}>
           <div
@@ -369,7 +369,7 @@ const METALS = [
     desc: "Do aço inoxidável às baterias de íons de lítio, o Níquel é o metal que alimenta a mobilidade elétrica e a infraestrutura sustentável do século XXI.",
     apps: ["Aço inoxidável", "Baterias de veículos elétricos", "Ligas de alta performance", "Geração de energia"],
     img: "/imagens/cluster/niquel.jpg",
-    imgFilter: "brightness(0.72) saturate(0.95) contrast(1.05)",
+    imgFilter: "brightness(0.9) saturate(1) contrast(1.02)",
   },
   {
     symbol: "Cu",
@@ -380,7 +380,7 @@ const METALS = [
     desc: "Presente em toda infraestrutura elétrica do planeta, o Cobre é indispensável para energias renováveis, eletrônica de consumo e construção civil.",
     apps: ["Condutores elétricos", "Painéis solares", "Eletrônicos", "Latão e bronze"],
     img: "/imagens/cluster/cobre.jpg",
-    imgFilter: "brightness(0.7) saturate(1.05) contrast(1.05)",
+    imgFilter: "brightness(0.9) saturate(1.08) contrast(1.02)",
   },
   {
     symbol: "PGE",
@@ -391,7 +391,7 @@ const METALS = [
     desc: "Rutênio, Ródio, Paládio, Ósmio, Irídio e Platina — os seis elementos mais escassos e estratégicos do planeta, essenciais para catálise, eletrônica e joalheria.",
     apps: ["Catalisadores industriais", "Células de combustível", "Eletrônica de precisão", "Joias e luxo"],
     img: "/imagens/cluster/pge.jpg",
-    imgFilter: "brightness(0.68) saturate(0.55) contrast(1.05)",
+    imgFilter: "brightness(0.88) saturate(0.7) contrast(1.02)",
   },
 ];
 
@@ -439,7 +439,7 @@ function Metals() {
           />
         </div>
       ))}
-      <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to right, rgba(12,14,13,0.88) 42%, rgba(12,14,13,0.25) 100%)" }} />
+      <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to right, rgba(12,14,13,0.72) 38%, rgba(12,14,13,0.18) 100%)" }} />
 
       <div className="cluster-shell" style={{ position: "relative", zIndex: 2, minHeight: "100vh", display: "flex", alignItems: "center", paddingTop: "100px", paddingBottom: "80px" }}>
         <div style={{ maxWidth: "540px", width: "100%" }}>
@@ -584,10 +584,10 @@ function Territory() {
         <img
           src="/imagens/cluster/territorio.jpg"
           alt="Paisagem da região de Limoeiro, Pernambuco"
-          style={{ width: "100%", height: "100%", objectFit: "cover", filter: "brightness(0.65) saturate(0.8) contrast(1.05)" }}
+          style={{ width: "100%", height: "100%", objectFit: "cover", filter: "brightness(0.88) saturate(0.9) contrast(1.02)" }}
         />
       </div>
-      <div style={{ position: "absolute", inset: 0, background: "linear-gradient(135deg, rgba(12,14,13,0.78) 38%, rgba(12,14,13,0.35) 100%)" }} />
+      <div style={{ position: "absolute", inset: 0, background: "linear-gradient(135deg, rgba(12,14,13,0.58) 34%, rgba(12,14,13,0.22) 100%)" }} />
 
       <div
         className="cluster-shell cluster-territory-grid"
