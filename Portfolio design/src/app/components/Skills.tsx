@@ -34,13 +34,16 @@ const aiIcons: SkillIcon[] = [
   { src: "/figma/skills/llm.png", alt: "LLM", bg: "#FFFFFF", className: "object-cover" },
   { src: "/figma/skills/cursor.png", alt: "Cursor", bg: "#12110E", className: "object-cover" },
   { src: "/figma/skills/ollama.svg", alt: "Ollama", bg: "#FFFFFF", className: "object-contain p-[22%]" },
+  { src: "/figma/skills/claude.svg", alt: "Claude", bg: "#FFFFFF", className: "object-contain p-[22%]" },
 ];
 
 const dataIcons: SkillIcon[] = [
   { src: "/figma/skills/powerbi.svg", alt: "Power BI", bg: "transparent", className: "object-cover" },
+  { src: "/figma/skills/grafana.svg", alt: "Grafana", bg: "#FFFFFF", className: "object-contain p-[18%]" },
   { src: "/figma/skills/databricks.svg", alt: "Databricks", bg: "#FFFFFF", className: "object-contain p-[18%]" },
   { src: "/figma/skills/python.svg", alt: "Python", bg: "#FFFFFF" },
   { src: "/figma/skills/postgresql.svg", alt: "SQL", bg: "#FFFFFF" },
+  { src: "/figma/skills/microsoftsqlserver.svg", alt: "SQL Server", bg: "#FFFFFF", className: "object-contain p-[18%]" },
   { src: "/figma/skills/database.svg", alt: "Modelagem de dados", bg: "transparent", className: "object-cover" },
 ];
 
@@ -61,12 +64,23 @@ const designIcons: SkillIcon[] = [
 
 const toolsIcons: SkillIcon[] = [
   { src: "/figma/skills/github.svg", alt: "Git / GitHub", bg: "#FFFFFF" },
+  { src: "/figma/skills/gitlab.svg", alt: "GitLab", bg: "#FFFFFF", className: "object-contain p-[18%]" },
+  { src: "/figma/skills/docker.svg", alt: "Docker", bg: "#FFFFFF", className: "object-contain p-[16%]" },
+  { src: "/figma/skills/portainer.svg", alt: "Portainer", bg: "#FFFFFF", className: "object-contain p-[16%]" },
+  { src: "/figma/skills/jenkins.svg", alt: "Jenkins CI/CD", bg: "#FFFFFF", className: "object-contain p-[14%]" },
+  { src: "/figma/skills/uptimekuma.svg", alt: "Uptime Kuma", bg: "#FFFFFF", className: "object-contain p-[18%]" },
   { src: "/figma/skills/scrum.svg", alt: "Scrum", bg: "transparent", className: "object-cover" },
   { src: "/figma/skills/trello.svg", alt: "Kanban", bg: "#FFFFFF" },
   { src: "/figma/skills/word.png", alt: "Word", bg: "transparent", className: "object-cover" },
   { src: "/figma/skills/excel.png", alt: "Excel", bg: "#FFFFFF", className: "object-contain p-[12%]" },
   { src: "/figma/skills/teams.png", alt: "Teams", bg: "#FFFFFF", className: "object-contain p-[12%]" },
   { src: "/figma/skills/powerautomate.svg", alt: "Power Automate", bg: "#FFFFFF", className: "object-contain p-[14%]" },
+];
+
+const osIcons: SkillIcon[] = [
+  { src: "/figma/skills/linux.svg", alt: "Linux", bg: "#FFFFFF", className: "object-contain p-[16%]" },
+  { src: "/figma/skills/apple.svg", alt: "macOS", bg: "#FFFFFF", className: "object-contain p-[20%]" },
+  { src: "/figma/skills/windows.svg", alt: "Windows", bg: "#FFFFFF", className: "object-contain p-[20%]" },
 ];
 
 export function Skills() {
@@ -78,6 +92,7 @@ export function Skills() {
     { category: t("skills.dev"), icons: devIcons },
     { category: t("skills.design"), icons: designIcons },
     { category: t("skills.tools"), icons: toolsIcons },
+    { category: t("skills.os"), icons: osIcons },
   ];
 
   return (
@@ -95,7 +110,7 @@ export function Skills() {
             <Cascade
               key={category.category}
               className={`space-y-5 ${
-                categoryIndex === skillCategories.length - 1
+                categoryIndex === skillCategories.length - 1 && skillCategories.length % 2 === 1
                   ? "md:col-span-2 md:mx-auto md:w-full md:max-w-4xl"
                   : ""
               }`}

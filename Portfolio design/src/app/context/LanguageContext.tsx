@@ -35,6 +35,7 @@ const translations = {
     "skills.db": "Bancos de Dados",
     "skills.design": "Design e Interface",
     "skills.tools": "Ferramentas e Métodos",
+    "skills.os": "Sistemas Operacionais",
 
     "experience.title": "Experiência Profissional",
     "experience.description": "Minha trajetória profissional e conquistas",
@@ -73,7 +74,12 @@ const translations = {
     "exp.mjspdev": "MJSP - Ministério da Justiça e Segurança Pública",
     "exp.mjspdev.role": "Desenvolvedor Líder",
     "exp.mjspdev.period": "Agosto de 2023 – Agosto de 2025",
-    "exp.mjspdev.year": "2025",
+    "exp.mjspdev.year": "2024",
+
+    "exp.mutua": "Mútua",
+    "exp.mutua.role": "Desenvolvedor Full Stack",
+    "exp.mutua.period": "2026 – atual",
+    "exp.mutua.year": "2026",
 
     "exp.nuuma": "Nuuma",
     "exp.nuuma.role": "Desenvolvedor Full Stack",
@@ -133,6 +139,7 @@ const translations = {
     "skills.db": "Databases",
     "skills.design": "Design & Interface",
     "skills.tools": "Tools & Methods",
+    "skills.os": "Operating Systems",
 
     "experience.title": "Professional Experience",
     "experience.description": "My professional journey and achievements",
@@ -171,7 +178,12 @@ const translations = {
     "exp.mjspdev": "MJSP - Ministry of Justice and Public Security",
     "exp.mjspdev.role": "Lead Developer",
     "exp.mjspdev.period": "August 2023 – August 2025",
-    "exp.mjspdev.year": "2025",
+    "exp.mjspdev.year": "2024",
+
+    "exp.mutua": "Mútua",
+    "exp.mutua.role": "Full Stack Developer",
+    "exp.mutua.period": "2026 – Present",
+    "exp.mutua.year": "2026",
 
     "exp.nuuma": "Nuuma",
     "exp.nuuma.role": "Full Stack Developer",

@@ -26,6 +26,11 @@ export function Experience() {
       role: t("exp.mjspdev.role"),
       period: t("exp.mjspdev.year"),
     },
+    {
+      company: t("exp.mutua"),
+      role: t("exp.mutua.role"),
+      period: t("exp.mutua.year"),
+    },
   ];
 
   const certifications = [
