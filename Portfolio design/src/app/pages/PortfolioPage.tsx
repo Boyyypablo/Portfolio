@@ -2,10 +2,12 @@ import { useEffect } from "react";
 import { useLocation } from "react-router";
 import { Navbar } from "../components/Navbar";
 import { Hero } from "../components/Hero";
-import { CtaBanner } from "../components/CtaBanner";
+import { About } from "../components/About";
+import { Counters } from "../components/Counters";
 import { Skills } from "../components/Skills";
 import { Experience } from "../components/Experience";
 import { Projects } from "../components/Projects";
+import { Services } from "../components/Services";
 import { Contact } from "../components/Contact";
 import { Footer } from "../components/Footer";
 
@@ -22,15 +24,21 @@ export default function PortfolioPage() {
   }, [location.state]);
 
   return (
-    <div className="portfolio-page min-h-screen bg-gradient-to-b from-[#FBF7F4] to-[#E5DED2]">
+    <div className="portfolio-page pf min-h-screen bg-charcoal text-silver">
       <Navbar />
-      <Hero />
-      <CtaBanner />
-      <Projects />
-      <Skills />
-      <Experience />
-      <Contact />
-      <Footer />
+      <div className="min-[1200px]:ml-[300px]">
+        <main>
+          <Hero />
+          <About />
+          <Counters />
+          <Skills />
+          <Experience />
+          <Projects />
+          <Services />
+          <Contact />
+        </main>
+        <Footer />
+      </div>
     </div>
   );
 }

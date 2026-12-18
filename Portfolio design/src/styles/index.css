@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300&family=Fraunces:ital,opsz,wght@1,9..144,300&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300&family=Fraunces:ital,opsz,wght@1,9..144,300&family=JetBrains+Mono:wght@400;500;700&family=Poppins:wght@300;400;500;600;700&family=Raleway:wght@400;500;600;700;800&family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400&display=swap");
 
 @import "./bootstrap-theme.css";
 
@@ -7,27 +7,52 @@
 @import './default_theme.css';
 @import './globals.css';
 
+/*
+  Paleta 5 tons (Metallic Silver, Dim Gray, Outer Space, Arsenic, Dark Charcoal)
+  aplicada ao modelo iPortfolio (BootstrapMade)
+*/
+@theme {
+  --color-silver: #a5abac;
+  --color-dimgray: #656a69;
+  --color-outer: #445253;
+  --color-arsenic: #3c4341;
+  --color-charcoal: #2f3237;
+  --color-sidebar: #26292d;
+  --color-frost: #eef1f1;
+
+  --font-heading: "Raleway", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Roboto", ui-sans-serif, system-ui, sans-serif;
+  --font-nav: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+
 html {
   scroll-behavior: smooth;
 }
 
-.cascade {
-  opacity: 0;
-  transform: translateY(2.25rem);
-  transition:
-    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-  transition-delay: var(--cascade-delay, 0ms);
-  /* Evita “buraco” vazio se o observer atrasar: conteúdo permanece no fluxo */
-  content-visibility: visible;
+.pf {
+  font-family: var(--font-body);
+  background-color: var(--color-charcoal);
+  color: var(--color-silver);
 }
 
-.cascade.is-in {
-  opacity: 1;
-  transform: translateY(0);
+@layer components {
+  .cascade {
+    opacity: 0;
+    transform: translateY(1.75rem);
+    transition:
+      opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--cascade-delay, 0ms);
+    content-visibility: visible;
+  }
+
+  .cascade.is-in {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-/* Fallback: se JS falhar, não esconde o portfólio para sempre */
 @media (scripting: none) {
   .cascade {
     opacity: 1;
@@ -40,5 +65,102 @@ html {
     opacity: 1;
     transform: none;
     transition: none;
+  }
+}
+
+/*
+  Escopo .pf: neutraliza o Reboot do Bootstrap fora de @layer para que as
+  classes utilitárias do Tailwind controlem tipografia, espaçamento e cores.
+*/
+.pf h1, .pf h2, .pf h3, .pf h4, .pf h5, .pf h6 {
+  margin: revert-layer;
+  font-size: revert-layer;
+  font-weight: revert-layer;
+  line-height: revert-layer;
+  color: revert-layer;
+  font-family: var(--font-heading);
+}
+
+.pf dt {
+  font-weight: revert-layer;
+}
+
+.pf p, .pf ul, .pf ol, .pf dl, .pf dd, .pf figure {
+  margin: revert-layer;
+  padding: revert-layer;
+}
+
+.pf a, .pf a:hover, .pf a:focus, .pf a:active, .pf a:visited {
+  color: revert-layer;
+  text-decoration: revert-layer;
+}
+
+.pf button, .pf input, .pf textarea {
+  border-radius: revert-layer;
+  text-transform: revert-layer;
+}
+
+.pf label {
+  display: revert-layer;
+  margin: revert-layer;
+}
+
+.pf :focus-visible:not(input, textarea) {
+  outline: 2px solid var(--color-silver);
+  outline-offset: 3px;
+}
+
+/* Cursor piscando estilo typed.js do iPortfolio */
+@keyframes ip-blink {
+  0%, 45% { opacity: 1; }
+  50%, 95% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+.ip-typed-cursor {
+  animation: ip-blink 0.9s step-end infinite;
+}
+
+/* Bolinha discreta pulsando para cargo/status atual */
+@keyframes pf-ping {
+  0% { transform: scale(1); opacity: 0.55; }
+  80%, 100% { transform: scale(2.3); opacity: 0; }
+}
+
+.pf-ping {
+  animation: pf-ping 1.9s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+/* Textura sutil de grão analógico sobre os feixes de luz */
+.ip-grain {
+  opacity: 0.055;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+/* Superfície fosca translúcida que deixa a luz de fundo valorizar os cards */
+.ip-surface {
+  background-color: rgba(60, 67, 65, 0.68);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(238, 241, 241, 0.13);
+  box-shadow:
+    inset 0 1px 0 rgba(238, 241, 241, 0.12),
+    0 14px 34px rgba(0, 0, 0, 0.22);
+}
+
+.ip-surface-dark {
+  background-color: rgba(47, 50, 55, 0.74);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(238, 241, 241, 0.13);
+  box-shadow:
+    inset 0 1px 0 rgba(238, 241, 241, 0.11),
+    0 14px 34px rgba(0, 0, 0, 0.24);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ip-typed-cursor,
+  .pf-ping {
+    animation: none;
   }
 }

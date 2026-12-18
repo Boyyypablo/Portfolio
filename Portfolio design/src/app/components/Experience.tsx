@@ -1,162 +1,210 @@
-import { Award, Briefcase, Calendar, GraduationCap } from "lucide-react";
+import type { ReactNode } from "react";
 import { useLanguage } from "../context/LanguageContext";
 import { Cascade } from "./Cascade";
+import { SectionBackdrop } from "./SectionBackdrop";
+import {
+  CONTACT_EMAIL,
+  LiveDot,
+  PHONE_DISPLAY,
+  SectionTitle,
+  careerLength,
+} from "./pf";
+
+function TimelineBlock({
+  title,
+  period,
+  subtitle,
+  live,
+  isLast = false,
+  children,
+}: {
+  title: string;
+  period?: string;
+  subtitle?: string;
+  live?: boolean;
+  isLast?: boolean;
+  children: ReactNode;
+}) {
+  return (
+    <div
+      className={`relative border-l-[2px] border-frost/45 pl-[22px] ${
+        isLast ? "pb-0" : "pb-[26px]"
+      }`}
+    >
+      {/* Nó circular vazado no topo esquerdo */}
+      <span
+        aria-hidden
+        className="absolute top-0 -left-[9px] size-[16px] rounded-full border-[2px] border-frost/80 bg-charcoal"
+      />
+
+      <h4 className="-mt-[3px] font-heading text-[16.5px] leading-snug font-bold tracking-[0.02em] text-frost uppercase">
+        {title}
+      </h4>
+
+      {period ? (
+        <div className="mt-[9px]">
+          <span className="inline-flex items-center gap-[8px] border border-frost/25 bg-outer/90 px-[13px] py-[4px] font-mono text-[12.5px] font-medium text-frost">
+            {live ? <LiveDot size={7} /> : null}
+            <span>{period}</span>
+          </span>
+        </div>
+      ) : null}
+
+      {subtitle ? (
+        <p className="mt-[10px] text-[14.5px] leading-snug text-frost/80 italic">{subtitle}</p>
+      ) : null}
+
+      <div className="mt-[10px] text-[14.5px] leading-[1.68] text-frost/75">{children}</div>
+    </div>
+  );
+}
 
 export function Experience() {
   const { t } = useLanguage();
+  const total = careerLength();
 
-  const experiences = [
+  const jobs = [
     {
-      company: t("exp.nuuma"),
-      role: t("exp.nuuma.role"),
-      period: t("exp.nuuma.year"),
-    },
-    {
-      company: t("exp.bravus"),
-      role: t("exp.bravus.role"),
-      period: t("exp.bravus.year"),
-    },
-    {
-      company: t("exp.startup"),
-      role: t("exp.startup.role"),
-      period: t("exp.startup.year"),
-    },
-    {
-      company: t("exp.mjspdev"),
-      role: t("exp.mjspdev.role"),
-      period: t("exp.mjspdev.year"),
-    },
-    {
-      company: t("exp.mutua"),
+      id: "mutua",
       role: t("exp.mutua.role"),
-      period: t("exp.mutua.year"),
-    },
-  ];
-
-  const certifications = [
-    {
-      title: t("certs.apex"),
-      desc: t("certs.apex.desc"),
-      period: t("certs.apex.period"),
+      period: t("exp.mutua.period"),
+      company: t("exp.mutua"),
+      live: true,
+      bullets: [t("exp.mutua.b1"), t("exp.mutua.b2")],
     },
     {
-      title: t("certs.itil"),
-      desc: t("certs.itil.desc"),
-      period: t("certs.itil.period"),
+      id: "nuuma",
+      role: t("exp.nuuma.role"),
+      period: t("exp.nuuma.period"),
+      company: t("exp.nuuma"),
+      bullets: [t("exp.nuuma.b1"), t("exp.nuuma.b2")],
+    },
+    {
+      id: "mjsp",
+      role: t("exp.mjspdev.role"),
+      period: t("exp.mjspdev.period"),
+      company: t("exp.mjspdev"),
+      bullets: [t("exp.mjspdev.b1"), t("exp.mjspdev.b2"), t("exp.mjspdev.b3")],
+    },
+    {
+      id: "startup",
+      role: t("exp.startup.role"),
+      period: t("exp.startup.period"),
+      company: t("exp.startup"),
+      bullets: [t("exp.startup.b1")],
+    },
+    {
+      id: "bravus",
+      role: t("exp.bravus.role"),
+      period: t("exp.bravus.period"),
+      company: t("exp.bravus"),
+      bullets: [t("exp.bravus.b1")],
     },
   ];
 
   return (
     <section
       id="experience"
-      className="bg-gradient-to-br from-[#E5DED2] via-[#FBF7F4] to-[#E5DED2] py-20"
+      className="relative scroll-mt-[24px] overflow-hidden border-t border-frost/10 bg-charcoal py-[72px] lg:py-[88px]"
     >
-      <div className="container mx-auto px-6">
-        <Cascade className="mb-16 text-center">
-          <h2 className="mb-4 text-4xl text-[#232323] md:text-5xl">{t("experience.title")}</h2>
-          <p className="text-lg text-[#685D54]">{t("experience.description")}</p>
-        </Cascade>
+      <SectionBackdrop variant="sculpted-mist" index="03" />
 
-        <div className="mx-auto max-w-4xl space-y-5">
-          {experiences.map((exp, index) => (
-            <Cascade
-              key={`${exp.company}-${exp.role}`}
-              className="rounded-3xl border border-[#E5DED2] bg-white/90 px-6 py-5 md:px-8"
-              delay={index * 70}
-            >
-              <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-                <div className="flex items-center gap-3">
-                  <div className="rounded-full bg-gradient-to-br from-[#A39382] to-[#685D54] p-2">
-                    <Briefcase className="h-4 w-4 text-white" />
-                  </div>
-                  <div>
-                    <h3 className="text-lg text-[#232323] md:text-xl">{exp.company}</h3>
-                    <p className="text-[#685D54]">{exp.role}</p>
-                  </div>
-                </div>
-                <div className="flex items-center gap-2 text-[#A39382] md:shrink-0">
-                  <Calendar className="h-4 w-4" />
-                  <span className="text-sm">{exp.period}</span>
-                </div>
-              </div>
-            </Cascade>
-          ))}
-        </div>
+      <div className="relative z-10 mx-auto max-w-[1140px] px-[24px] sm:px-[40px] lg:px-[48px]">
+        <SectionTitle
+          index="03"
+          title={t("resume.title")}
+          description={t("resume.description")}
+          aside={
+            <span className="inline-flex items-center gap-[9px] rounded-full border border-frost/25 bg-outer/85 px-[16px] py-[7px] text-[13px] font-medium text-frost backdrop-blur-sm">
+              <LiveDot size={7} />
+              <span>
+                {total.years} {t("experience.years")} {t("experience.and")} {total.months}{" "}
+                {t("experience.months")} {t("resume.total")}
+              </span>
+            </span>
+          }
+        />
 
-        <div className="mx-auto mt-16 max-w-4xl">
+        <div className="grid gap-[28px] lg:grid-cols-2 lg:gap-[32px]">
+          {/* Coluna Esquerda: Resumo + Formação Acadêmica + Certificações */}
           <Cascade>
-            <h3 className="mb-8 text-center text-3xl text-[#232323]">{t("certs.title")}</h3>
-          </Cascade>
-          <div className="space-y-5">
-            {certifications.map((cert, index) => (
-              <Cascade
-                key={cert.title}
-                className="rounded-3xl border border-[#E5DED2] bg-white/90 px-6 py-5 md:px-8"
-                delay={index * 70}
+            <div className="ip-surface h-full p-[24px] sm:p-[30px]">
+              <h3 className="mb-[20px] font-heading text-[22px] font-bold text-frost sm:text-[24px]">
+                {t("resume.summaryTitle")}
+              </h3>
+              <TimelineBlock title="Pablo dos Santos Basilio" isLast>
+                <p className="italic">{t("resume.summaryText")}</p>
+                <ul className="m-0 mt-[10px] list-disc space-y-[5px] pl-[18px]">
+                  <li>{t("location")}</li>
+                  <li>{PHONE_DISPLAY}</li>
+                  <li>{CONTACT_EMAIL}</li>
+                </ul>
+              </TimelineBlock>
+
+              <h3 className="mt-[34px] mb-[20px] font-heading text-[22px] font-bold text-frost sm:text-[24px]">
+                {t("resume.educationTitle")}
+              </h3>
+              <TimelineBlock
+                title={t("education.degree")}
+                period={t("education.period")}
+                subtitle={t("education.institution")}
               >
-                <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-                  <div className="flex items-start gap-3">
-                    <div className="mt-0.5 rounded-full bg-gradient-to-br from-[#A39382] to-[#685D54] p-2">
-                      <Award className="h-4 w-4 text-white" />
-                    </div>
-                    <div>
-                      <h4 className="text-lg text-[#232323] md:text-xl">{cert.title}</h4>
-                      <p className="text-[#685D54]">{cert.desc}</p>
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-2 text-[#A39382] md:shrink-0">
-                    <Calendar className="h-4 w-4" />
-                    <span className="text-sm">{cert.period}</span>
-                  </div>
-                </div>
-              </Cascade>
-            ))}
-          </div>
-        </div>
+                <p>{t("education.desc")}</p>
+              </TimelineBlock>
+              <TimelineBlock
+                title={t("education.ifb.degree")}
+                period={t("education.ifb.period")}
+                subtitle={t("education.ifb.institution")}
+                isLast
+              >
+                <p>{t("education.ifb.desc")}</p>
+              </TimelineBlock>
 
-        <div className="mx-auto mt-16 max-w-4xl">
-          <Cascade>
-            <h3 className="mb-8 text-center text-3xl text-[#232323]">{t("education.title")}</h3>
+              <h3 className="mt-[34px] mb-[20px] font-heading text-[22px] font-bold text-frost sm:text-[24px]">
+                {t("resume.certsTitle")}
+              </h3>
+              <TimelineBlock
+                title={t("certs.itil")}
+                period={t("certs.itil.period")}
+                subtitle={t("certs.itil.org")}
+              >
+                <p>{t("certs.itil.desc")}</p>
+              </TimelineBlock>
+              <TimelineBlock
+                title={t("certs.apex")}
+                period={t("certs.apex.period")}
+                subtitle={t("certs.apex.org")}
+                isLast
+              >
+                <p>{t("certs.apex.desc")}</p>
+              </TimelineBlock>
+            </div>
           </Cascade>
 
-          <div className="space-y-5">
-            <Cascade className="rounded-3xl border border-[#E5DED2] bg-white/90 px-6 py-5 md:px-8" delay={80}>
-              <div className="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
-                <div className="flex items-start gap-3">
-                  <div className="mt-0.5 rounded-full bg-gradient-to-br from-[#A39382] to-[#685D54] p-2">
-                    <GraduationCap className="h-4 w-4 text-white" />
-                  </div>
-                  <div>
-                    <h4 className="text-lg text-[#232323] md:text-xl">{t("education.degree")}</h4>
-                    <p className="text-[#685D54]">{t("education.institution")}</p>
-                    <p className="mt-1 text-sm text-[#A39382]">{t("education.status")}</p>
-                  </div>
-                </div>
-                <div className="flex items-center gap-2 text-[#A39382] md:shrink-0">
-                  <Calendar className="h-4 w-4" />
-                  <span className="text-sm">{t("education.period")}</span>
-                </div>
-              </div>
-            </Cascade>
-
-            <Cascade className="rounded-3xl border border-[#E5DED2] bg-white/90 px-6 py-5 md:px-8" delay={160}>
-              <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-                <div className="flex items-start gap-3">
-                  <div className="mt-0.5 rounded-full bg-gradient-to-br from-[#A39382] to-[#685D54] p-2">
-                    <GraduationCap className="h-4 w-4 text-white" />
-                  </div>
-                  <div>
-                    <h4 className="text-lg text-[#232323] md:text-xl">{t("education.ifb.degree")}</h4>
-                    <p className="text-[#685D54]">{t("education.ifb.institution")}</p>
-                  </div>
-                </div>
-                <div className="flex items-center gap-2 text-[#A39382] md:shrink-0">
-                  <Calendar className="h-4 w-4" />
-                  <span className="text-sm">{t("education.ifb.period")}</span>
-                </div>
-              </div>
-            </Cascade>
-          </div>
+          {/* Coluna Direita: Experiência Profissional */}
+          <Cascade delay={100}>
+            <div className="ip-surface h-full p-[24px] sm:p-[30px]">
+              <h3 className="mb-[20px] font-heading text-[22px] font-bold text-frost sm:text-[24px]">
+                {t("resume.workTitle")}
+              </h3>
+              {jobs.map((job, idx) => (
+                <TimelineBlock
+                  key={job.id}
+                  title={job.role}
+                  period={job.period}
+                  subtitle={job.company}
+                  live={job.live}
+                  isLast={idx === jobs.length - 1}
+                >
+                  <ul className="m-0 list-disc space-y-[7px] pl-[18px]">
+                    {job.bullets.map((bullet) => (
+                      <li key={bullet}>{bullet}</li>
+                    ))}
+                  </ul>
+                </TimelineBlock>
+              ))}
+            </div>
+          </Cascade>
         </div>
       </div>
     </section>

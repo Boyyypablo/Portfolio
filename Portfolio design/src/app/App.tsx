@@ -9,7 +9,7 @@ const NuumaPage = lazy(() => import("./pages/NuumaPage"));
 const ClusterPage = lazy(() => import("./pages/ClusterPage"));
 
 function PageFallback() {
-  return <div className="min-h-screen bg-[#FBF7F4]" aria-hidden />;
+  return <div className="min-h-screen bg-charcoal" aria-hidden />;
 }
 
 export default function App() {

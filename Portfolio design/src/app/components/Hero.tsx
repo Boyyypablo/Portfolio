@@ -1,109 +1,106 @@
+import { useEffect, useState } from "react";
 import { useLanguage } from "../context/LanguageContext";
-import { Cascade } from "./Cascade";
+import { prefersReducedMotion } from "../hooks/motion";
 
-const profileImage = "/figma/hero-photo.png";
+const HERO_BG_IMAGE = "/figma/hero-bg.jpg";
+
+function useTypewriter(words: string[]) {
+  const [reduced] = useState(prefersReducedMotion);
+  const [text, setText] = useState(reduced ? words[0] : "");
+  const key = words.join("|");
+
+  useEffect(() => {
+    if (reduced) {
+      setText(words[0]);
+      return;
+    }
+
+    let index = 0;
+    let length = 0;
+    let deleting = false;
+    let timer = 0;
+
+    const tick = () => {
+      const word = words[index % words.length];
+      if (!deleting) {
+        length += 1;
+        setText(word.slice(0, length));
+        if (length >= word.length) {
+          deleting = true;
+          timer = window.setTimeout(tick, 1900);
+          return;
+        }
+        timer = window.setTimeout(tick, 80);
+      } else {
+        length -= 1;
+        setText(word.slice(0, length));
+        if (length <= 0) {
+          deleting = false;
+          index += 1;
+          timer = window.setTimeout(tick, 350);
+          return;
+        }
+        timer = window.setTimeout(tick, 38);
+      }
+    };
+
+    setText("");
+    timer = window.setTimeout(tick, 400);
+    return () => window.clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [key, reduced]);
+
+  return text;
+}
 
 export function Hero() {
   const { t } = useLanguage();
+  const typed = useTypewriter([
+    t("hero.typed.1"),
+    t("hero.typed.2"),
+    t("hero.typed.3"),
+    t("hero.typed.4"),
+  ]);
 
   return (
     <section
       id="inicio"
-      className="relative flex min-h-screen items-center overflow-x-clip bg-gradient-to-br from-[#FBF7F4] via-[#E5DED2] to-[#FBF7F4] pt-28 pb-16 md:pt-32"
+      className="relative flex min-h-screen w-full items-end overflow-hidden bg-[#222327] pt-[80px] pb-[110px] md:items-center md:py-[80px]"
     >
-      <div className="pointer-events-none absolute top-20 left-10 h-32 w-32 rounded-full bg-[#A39382]/15 blur-3xl" />
-      <div className="pointer-events-none absolute right-10 bottom-20 h-40 w-40 rounded-full bg-[#685D54]/15 blur-3xl" />
-
-      <div className="container relative z-10 mx-auto px-6">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 md:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] md:gap-12 xl:gap-16">
-          <div className="text-left">
-            <Cascade delay={0}>
-              <h1
-                className="mb-6 text-[clamp(3.9rem,9.6vw,8.1rem)] leading-[0.95] tracking-tight text-[#232323]"
-                style={{
-                  fontFamily: "'Copperplate', 'Copperplate Gothic Light', 'Copperplate Gothic Bold', serif",
-                  fontSize: "clamp(3.9rem, 9.6vw, 8.1rem)",
-                  lineHeight: 0.95,
-                  fontWeight: 400,
-                }}
-              >
-                {t("header.name")}
-              </h1>
-            </Cascade>
-
-            <Cascade delay={90}>
-              <p className="mb-5 max-w-xl text-xl font-semibold text-[#685D54] md:text-[25px] md:leading-8">
-                {t("header.role")}
-              </p>
-            </Cascade>
-
-            <Cascade delay={180}>
-              <div className="mb-10 flex max-w-xl items-stretch gap-4">
-                <span
-                  aria-hidden
-                  className="mt-1 w-[3px] shrink-0 self-stretch bg-[#685D54]"
-                  style={{ borderRadius: "50rem", minHeight: "3.25rem" }}
-                />
-                <p className="text-base leading-7 text-[#685D54] md:text-lg">
-                  {t("header.description")}
-                </p>
-              </div>
-            </Cascade>
-
-            <Cascade className="flex flex-wrap gap-4" delay={270}>
-              <button
-                type="button"
-                className="rounded-pill border-0 bg-[#685D54] px-8 py-3 text-[#FBF7F4] shadow-lg shadow-[#685D54]/20 transition-colors hover:bg-[#232323]"
-                style={{ borderRadius: "50rem" }}
-                onClick={() => {
-                  document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" });
-                }}
-              >
-                {t("header.cta")}
-              </button>
-              <a
-                href="https://www.linkedin.com/in/psbasilio"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hero-btn-outline inline-flex items-center justify-center rounded-pill border-2 border-[#685D54] px-8 py-3 transition-colors"
-                style={{ borderRadius: "50rem", color: "#685D54", textDecoration: "none" }}
-              >
-                LinkedIn
-              </a>
-            </Cascade>
-          </div>
-
-          <Cascade className="relative mx-auto w-full max-w-[480px] md:max-w-none md:justify-self-end" delay={180}>
-            <div className="relative mx-auto w-full max-w-[479px] p-5 sm:p-7">
-              <div className="relative aspect-[479/526] w-full">
-                <div
-                  aria-hidden
-                  className="pointer-events-none absolute inset-0 bg-[#A39382]"
-                  style={{
-                    borderRadius: 27,
-                    transform: "rotate(6.45deg)",
-                    zIndex: 0,
-                  }}
-                />
-                <div
-                  className="absolute inset-0 overflow-hidden shadow-2xl shadow-[#685D54]/30"
-                  style={{ borderRadius: 27, zIndex: 1 }}
-                >
-                  <img
-                    src={profileImage}
-                    alt="Pablo Basilio"
-                    width={479}
-                    height={526}
-                    className="h-full w-full object-cover object-top"
-                    loading="eager"
-                    decoding="async"
-                    fetchPriority="high"
-                  />
-                </div>
-              </div>
-            </div>
-          </Cascade>
+      {/* Fundo de estúdio contínuo com a foto cobrindo toda a Hero (sem cortar o rosto em telas 16:9) */}
+      <div aria-hidden className="pointer-events-none absolute inset-0">
+        <div className="absolute inset-0 md:left-auto md:w-[70%] lg:w-[65%] xl:w-[62%]">
+          <img
+            src={HERO_BG_IMAGE}
+            alt=""
+            loading="eager"
+            decoding="async"
+            fetchPriority="high"
+            className="size-full object-cover object-[50%_18%] md:[mask-image:linear-gradient(to_right,transparent_0%,black_28%)]"
+          />
         </div>
+
+        {/* Overlay escuro sutil padrão .hero:before do iPortfolio + fusão na base */}
+        <div className="absolute inset-0 bg-charcoal/35" />
+        <div className="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/30 to-transparent md:from-charcoal/85 md:via-transparent md:to-charcoal/25" />
+        <div className="hidden md:block md:absolute md:inset-0 md:bg-gradient-to-r md:from-charcoal/90 md:via-charcoal/40 md:to-transparent" />
+      </div>
+
+      {/* Conteúdo principal alinhado à esquerda como no iPortfolio */}
+      <div className="relative z-10 mx-auto w-full max-w-[1140px] px-[24px] sm:px-[40px] lg:px-[56px]">
+        <h1 className="font-heading text-[38px] leading-[1.12] font-bold tracking-[-0.01em] text-frost drop-shadow-[0_2px_12px_rgba(0,0,0,0.45)] sm:text-[52px] lg:text-[64px]">
+          {t("hero.name")}
+        </h1>
+
+        <p className="mt-[10px] text-[20px] font-normal text-frost drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)] sm:text-[26px]">
+          <span>{t("hero.im")} </span>
+          <span className="border-b-[2.5px] border-silver pb-[3px] tracking-[0.03em] text-frost">
+            {typed}
+          </span>
+          <span aria-hidden className="ip-typed-cursor ml-[3px] inline-block font-light text-silver">
+            |
+          </span>
+        </p>
       </div>
     </section>
   );
