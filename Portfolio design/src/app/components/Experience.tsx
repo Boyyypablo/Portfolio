@@ -164,6 +164,12 @@ export function Experience() {
                 {t("resume.certsTitle")}
               </h3>
               <TimelineBlock
+                title={t("certs.google")}
+                subtitle={t("certs.google.org")}
+              >
+                <p>{t("certs.google.desc")}</p>
+              </TimelineBlock>
+              <TimelineBlock
                 title={t("certs.itil")}
                 period={t("certs.itil.period")}
                 subtitle={t("certs.itil.org")}

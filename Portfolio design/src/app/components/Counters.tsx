@@ -8,7 +8,7 @@ import { Cascade } from "./Cascade";
 
 import { yearsSinceStart } from "./pf";
 
-const CERT_COUNT = 2;
+const CERT_COUNT = 3;
 
 function AnimatedCount({ target, active }: { target: number; active: boolean }) {
   const [value, setValue] = useState(prefersReducedMotion() ? target : 0);
